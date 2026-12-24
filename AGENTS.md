@@ -37,3 +37,7 @@ Codexでは、TDDに伴う一般作業も既存の進行役が直接割り当て
 * 管理担当はコードを変更しない。リファクタ担当は着手前に実パス・ブランチ・HEAD・既存差分を再確認し、編集・検証・レビューは専用ツリーだけで行う。既定ブランチや元のPRツリーで代行しない。転送だけで修正やGit操作を承認したことにはならない。
 
 複数項目を扱うチャットでは、Codexの作業完了・報告・レビュー依頼・判断や承認待ちの末尾に、全体の件数とともに作業ツリー名も示す。複数の作業ツリーを扱う場合は、リポジトリ名と作業ツリー名でそれぞれ示す。
+
+## Assessing existing structure
+
+Assess design soundness against responsibilities and constraints. Verify user approval from explicit instructions or records of their decisions. An existing structure alone establishes neither. Report design concerns when the rationale cannot be confirmed, such as a class split across multiple files.

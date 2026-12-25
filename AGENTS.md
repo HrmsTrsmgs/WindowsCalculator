@@ -1,43 +1,10 @@
-# 作業指示
+# WindowsCalculator project instructions
 
-Codexでは、TDDに伴う一般作業も既存の進行役が直接割り当て、検証と差し戻しを取りまとめる。TDD以外は会話担当が直接割り当てる。
+Use the installed common instructions if they match the versions below. Otherwise use the bundled English files. The common sources come from codex-workflows commit `abfd81081331f719d78072089c064373fd25c543`.
 
-導入済みの共通指示 `2026-12-22.1` とTDD手順 `2026-12-22.1`（`codex-workflows` の `8e945a244e73d9d1519999e05a4ade7cb958b08f`）を用途ごとに優先する。固有の手順・待機設定は維持する。Codexでは定型の一般作業はLuna中、原因調査・文書や設定の変更はTerra中を既定とし、役割別の明示指定を優先する。担当の起動・交代時にモデルと推論レベルを明記し、実設定を照合する。不一致なら再利用と依存する後続作業を止め、差分・承認を保って正しい設定で引き継ぐ。TDD進行役は環境別の担当表で工程担当を選ぶ。会話担当は対話・判断・承認を担う。
+- Common instructions 2026-12-23.1 · [bundled English guide](docs/ai-instructions/shared/common-guidance.md)
+- C#/.NET · [bundled English instructions](docs/ai-instructions/shared/csharp-conventions/SKILL.md)
+- TDD 2026-12-22.1 · [bundled English instructions](docs/ai-instructions/shared/tdd-workflow/SKILL.md)
 
-
-導入済みの共通指示が 2026-12-22.1 (codex-workflows 8e945a244e73d9d1519999e05a4ade7cb958b08f) なら、以下の旧版指定より優先する。固有の手順と制約は守る。未導入・版違い・版不明の場合は従来の手順に従う。
-
-## サブエージェントの運用
-
-共通指示の正本は `codex-workflows/instructions/AGENTS.md`（版 `2026-12-05.2`、出典コミット `8188d5497a9f0df48a5b7a339e7fb64e22d32e4d`）。
-
-* 調査・設計・実装・テスト・レビューなどの作業は、原則としてサブエージェントを起動して委任する。主担当（統括）はユーザーとの対話、全体目標・確定事項の管理、作業の分割と指示、進捗管理、成果の確認と統合を担当する。単純で短時間に終わる作業は主担当が直接行ってよい。
-* 委任はコンテキストの分離を目的とし、並列化できない作業にも適用する。独立した作業は並行して委任する。サブエージェントには担当範囲・目的・制約・完了条件と必要な情報を渡し、主担当は判断に必要な結果・根拠・未解決事項を受け取る。必要に応じてエージェント間通信で質問・追加指示・途中経過の確認を行う。
-* 作業結果の確認や追加調査・修正に備え、担当領域のサブエージェントは再利用可能な間は維持する。同じ領域の追加作業は原則として同じエージェントに依頼し、担当の知識とコンテキストを再利用する。担当の継続が不要になった時点で終了してよい。工程別の情報制限・担当分離を優先し、再利用できない場合は必要な情報を引き継ぐ。別チャットや環境移行後の存続は前提としない。
-* サブエージェントへの委任は、委任機能を利用できる統括モデルから、実在する委任ツールで起動可能と確認できたモデルへだけ行う。起動できないモデル・環境では、統括が現在の設定のまま作業を担当し、モデルを無断で変更しない。RGRの担当割り当てと統括による代行は指定されたモデル方針に従う。
-
-## 確認結果の再利用と引き継ぎ
-
-* 確認済みの指示・検索結果・Gitの差分や状態は、対象の版・未コミット差分・前提が同じと分かる範囲で再利用する。判断に関わる情報が変わり得るときは、その箇所を確認し直す。
-* ツール出力は判断に必要な範囲に絞る。長いログは結果・件数・失敗箇所を先に確認し、判断に足りない箇所を追加で読む。
-* 委任や再開、別件への引き継ぎでは、目的・対象版・担当範囲と、受け手に必要な根拠・参照先を渡す。継続担当には変更点を伝える。同じ目的・範囲の調査や実施は一人の担当に割り当てる。独立した判定・レビューでは担当者が対象差分と根拠を自分で確かめる。
-
-## Code Review Rules
-
-* 仕様には未決の部分がある。利用者の目的から差分を独立に読み、文書・テスト・既存実装・今回の実装が同じ誤解を共有していないか疑う。明示された決定を尊重し、その決定自体に矛盾や重大な問題があれば指摘する。
-* 操作の組み合わせや順序を変えて、暗黙の前提、見落とした状態遷移、操作間の矛盾や不自然な非対称性を探す。利用者の意図に反する結果や復旧しにくい状態に至る経路を示す。
-* 対象領域の概念と抽象化・責務を照合する。不必要な制約、過剰な汎用化、責務の分散、同じ判断の重複、内部事情を知らないと正しく使えない公開APIが、利用者や変更者にどんな負担を生むか確認する。
-* 不具合・設計上の問題・仕様上の疑問を区別し、該当箇所、具体的な利用場面と影響を示す。仕様が未決でも具体的な懸念は伝え、何を決める必要があるかを示す。修正方針を独断で決めない。
-
-### レビュー指摘の振り分け
-
-* GitHubのCodex Code Reviewをこの端末で取り次ぐようユーザーが指定した場合、PR担当は完了を確認し、新しい指摘だけを同じリポジトリの指定管理チャットへ送る。未実行・失敗と指摘なしを区別し、秘密や個人情報を転送しない。
-* 指摘管理担当は妥当性・現行差分・重複を確認し、ユーザーが送付を許可した、外部の振る舞いを保つリファクタ指摘だけを既存の専用チャットにまとめて送る。不具合・仕様判断・新機能は管理側に残す。PR番号とリンク、対象コミット、指摘ID、該当箇所、根拠と影響、維持する振る舞い、専用ツリーの相対パスとブランチを伝え、送付状況を記録する。
-* 毎回、チャットの履歴と `git worktree list --porcelain` で担当・専用ツリー・ブランチと対象変更の反映を確認する。確認不能・送信失敗時は理由を記して保留し、代替先への転送、新設、変更の取り込みはしない。担当が作業中なら次の候補にする。
-* 管理担当はコードを変更しない。リファクタ担当は着手前に実パス・ブランチ・HEAD・既存差分を再確認し、編集・検証・レビューは専用ツリーだけで行う。既定ブランチや元のPRツリーで代行しない。転送だけで修正やGit操作を承認したことにはならない。
-
-複数項目を扱うチャットでは、Codexの作業完了・報告・レビュー依頼・判断や承認待ちの末尾に、全体の件数とともに作業ツリー名も示す。複数の作業ツリーを扱う場合は、リポジトリ名と作業ツリー名でそれぞれ示す。
-
-## Assessing existing structure
-
-Assess design soundness against responsibilities and constraints. Verify user approval from explicit instructions or records of their decisions. An existing structure alone establishes neither. Report design concerns when the rationale cannot be confirmed, such as a class split across multiple files.
+Choose one common source for each purpose. Use the common versions listed here in place of earlier common-version selections in the project documents. Preserve the project-specific commands, policy exceptions, approval requirements and stopping points. Read the project-specific guidance before acting.
+Read [the existing project instructions in Japanese](AGENTS.ja.md) and follow their project-specific rules and references.
